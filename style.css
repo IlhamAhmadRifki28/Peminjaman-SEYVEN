@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background-color: #f1f5f9; color: #1e293b; }
+
+header { background-color: #5541eb; color: white; padding: 50px 20px; text-align: center; }
+.tab-menu { margin-top: 25px; display: flex; justify-content: center; gap: 12px; }
+.tab-btn { background: rgba(255,255,255,0.15); border: none; padding: 10px 25px; color: white; cursor: pointer; border-radius: 8px; font-weight: 500; }
+.tab-btn.active { background: white; color: #5541eb; }
+
+.container { max-width: 1100px; margin: -40px auto 40px; padding: 0 20px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.card { background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+.action-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+
+/* Form Master Barang Dirapikan */
+.form-master { display: flex; gap: 15px; margin-bottom: 30px; align-items: stretch; }
+.form-master input { flex: 1; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+.btn-save { background: #5541eb; color: white; padding: 0 30px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; }
+
+/* Tabel Dirapikan Sejajar */
+.table-responsive { width: 100%; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #f8fafc; padding: 18px; color: #64748b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
+td { padding: 18px; border-top: 1px solid #f1f5f9; vertical-align: middle; font-size: 0.9rem; }
+
+/* Penyelarasan Kolom */
+.text-center { text-align: center; }
+.no-pinjam { font-family: monospace; font-weight: 600; color: #64748b; }
+
+/* Badges & Tags */
+.status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; color: white; display: inline-block; }
+.qty-tag { background: #e0e7ff; color: #4338ca; padding: 3px 8px; border-radius: 6px; font-weight: 700; margin-left: 4px; }
+
+.bg-safe { background: #10b981; }
+.bg-warning { background: #f59e0b; }
+.bg-danger { background: #ef4444; }
+
+/* Tombol Aksi */
+.btn-csv { background: #64748b; color: white; padding: 12px 20px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; margin-right: 10px; }
+.btn-add { background: #5541eb; color: white; padding: 12px 20px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; }
+.btn-edit { color: #f59e0b; background: none; border: 1px solid #f59e0b; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-right: 5px; }
+.btn-edit:hover { background: #f59e0b; color: white; }
+.btn-delete { color: #ef4444; background: none; border: 1px solid #ef4444; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+.btn-delete:hover { background: #ef4444; color: white; }
+
+/* Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); z-index: 1000; }
+.modal-content { background: white; width: 450px; margin: 50px auto; padding: 35px; border-radius: 20px; position: relative; }
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: #475569; }
+.input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; }
+.btn-confirm { width: 100%; background: #10b981; color: white; padding: 15px; border-radius: 12px; border: none; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.close { position: absolute; right: 25px; top: 20px; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }

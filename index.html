@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinjamTools Manager - 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>PinjamTools Manager</h1>
+            <nav class="tab-menu">
+                <button class="tab-btn active" onclick="openTab(event, 'peminjaman')">Peminjaman</button>
+                <button class="tab-btn" onclick="openTab(event, 'admin')">Master Barang</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="peminjaman" class="tab-content active">
+            <div class="card">
+                <div class="action-bar">
+                    <h2>Data Transaksi</h2>
+                    <div class="btn-group">
+                        <button class="btn-csv" onclick="exportToCSV()">📊 Unduh CSV</button>
+                        <button class="btn-add" onclick="openLoanModal()">+ Buat Peminjaman</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="loanTable">
+                        <thead>
+                            <tr>
+                                <th>No. Pinjam</th>
+                                <th>Nama Peminjam</th>
+                                <th>Barang & Qty</th>
+                                <th>Tgl Pinjam</th>
+                                <th>Deadline</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loanBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin" class="tab-content">
+            <div class="card">
+                <h2>Registrasi Master Barang</h2>
+                <form id="itemForm" class="form-master">
+                    <input type="hidden" id="editItemIndex">
+                    <input type="text" id="itemName" placeholder="Ketik Nama Barang Baru..." required autocomplete="off">
+                    <button type="submit" id="submitItemBtn" class="btn-save">Simpan Barang</button>
+                </form>
+
+                <div class="table-responsive">
+                    <table id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>Nama Barang</th>
+                                <th class="text-center">Opsi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="loanModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">Tambah Peminjaman</h3>
+            <form id="loanForm">
+                <input type="hidden" id="editLoanIndex">
+                <div class="input-group">
+                    <label>Nomor Peminjaman</label>
+                    <input type="text" id="loanNumber" placeholder="Contoh: 12345" required>
+                </div>
+                <div class="input-group">
+                    <label>Nama Lengkap Peminjam</label>
+                    <input type="text" id="borrowerName" placeholder="Nama..." required>
+                </div>
+                <div class="input-group">
+                    <label>Pilih Barang</label>
+                    <select id="itemSelect" required></select>
+                </div>
+                <div class="input-group">
+                    <label>Jumlah (Qty)</label>
+                    <input type="number" id="itemQty" min="1" value="1" required>
+                </div>
+                <div class="input-group">
+                    <label>Batas Deadline</label>
+                    <input type="date" id="returnDate" required>
+                </div>
+                <button type="submit" id="confirmLoanBtn" class="btn-confirm">Simpan Transaksi</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
